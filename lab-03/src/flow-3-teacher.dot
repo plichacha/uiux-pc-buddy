@@ -1,0 +1,31 @@
+// Task Flow 3 — Олена проводить урок і тест для класу в режимі вчителя
+digraph flow3 {
+  graph [rankdir=TB, bgcolor="#F4F6EF", pad=0.4, nodesep=0.35, ranksep=0.32, fontname="Inter", fontsize=20,
+         labelloc=t, label=<<b>Task Flow 3. Показати тему класу і провести тест</b><br/><font point-size="13">Персона: Олена (вчителька) · мета: наочний урок + перевірка знань учнів</font>>];
+  node  [fontname="Inter", fontsize=12, penwidth=1.5, color="#5A6861", style="rounded,filled", fillcolor="#FFFFFF", shape=box, margin="0.16,0.07"];
+  edge  [fontname="Inter", fontsize=11, color="#5A6861", penwidth=1.3, arrowsize=0.7, fontcolor="#2B302D"];
+
+  start [label="Старт: PC Buddy на шкільному ПК", fillcolor="#C4DC9A", penwidth=2];
+  prof  [label="Профіль → Режим вчителя"];
+  topic [label="Обрати тему уроку\n(напр. «Що всередині корпусу»)"];
+  show  [label="Режим показу: світла тема,\nвеликий шрифт, повний екран"];
+  more  [label="Є ще слайди\nтеми?", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  next  [label="Наступний крок\n(стрілка / клік)"];
+  test  [label="«Запустити тест для класу»"];
+  code  [label="На екрані QR-код і код кімнати"];
+  join  [label="Учні відкривають тест\nна телефонах", fillcolor="#EEF3E4", style="rounded,filled,dashed"];
+  done  [label="Усі відповіли\nабо час вийшов?", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  wait  [label="Лічильник відповідей\n«18 / 24 учнів»"];
+  res   [label="Результати класу:\nнайскладніші питання"];
+  end   [label="Кінець: тему пояснено,\nзнання перевірено", fillcolor="#C4DC9A", penwidth=2];
+
+  start -> prof -> topic -> show -> more;
+  more -> next [label=" так "];
+  next -> more [style=dashed];
+  more -> test [label=" ні "];
+  test -> code -> join -> done;
+  done -> wait [label=" ні "];
+  wait -> done [style=dashed];
+  done -> res [label=" так "];
+  res -> end;
+}

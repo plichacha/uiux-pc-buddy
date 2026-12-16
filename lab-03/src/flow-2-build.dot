@@ -1,0 +1,40 @@
+// User Flow 2 — Марко збирає сумісну конфігурацію в «Моїй збірці»
+digraph flow2 {
+  graph [rankdir=TB, bgcolor="#F4F6EF", pad=0.4, nodesep=0.35, ranksep=0.32, fontname="Inter", fontsize=20,
+         labelloc=t, label=<<b>User Flow 2. Скласти сумісну збірку ПК</b><br/><font point-size="13">Персона: Марко · мета: отримати список сумісних деталей у межах бюджету</font>>];
+  node  [fontname="Inter", fontsize=12, penwidth=1.5, color="#5A6861", style="rounded,filled", fillcolor="#FFFFFF", shape=box, margin="0.16,0.07"];
+  edge  [fontname="Inter", fontsize=11, color="#5A6861", penwidth=1.3, arrowsize=0.7, fontcolor="#2B302D"];
+
+  start  [label="Старт: вкладка «Моя збірка»", fillcolor="#C4DC9A", penwidth=2];
+  empty  [label="Збірка\nпорожня?", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  es     [label="Empty State: Buddy пропонує\n«Почнімо з процесора» + бюджет", fillcolor="#EEF3E4", style="rounded,filled,dashed"];
+  slots  [label="Слоти збірки\n(CPU, MB, RAM, GPU, SSD, PSU, корпус)"];
+  cat    [label="Обрати незаповнений слот"];
+  list   [label="Каталог деталей\nфільтр: бюджет, бренд"];
+  card   [label="Картка деталі:\nхарактеристики «по-людськи»"];
+  addb   [label="Натискає «Додати у збірку»"];
+  check  [label="Автоматична перевірка\nсумісності", fillcolor="#DDE3D3"];
+  ok     [label="Сумісно?", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  err    [label="Error State: «Сокет AM5 не підходить\nдо плати LGA1700» + 3 сумісні варіанти", fillcolor="#FBF1EF", color="#B4533F"];
+  full   [label="Обовʼязкові слоти\nзаповнені?", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  psu    [label="Запас потужності\nБЖ ≥ 20 %?", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  warn   [label="Попередження: «Блоку живлення\nне вистачить» → обрати потужніший", fillcolor="#FFF6E0", color="#C99A2E"];
+  sum    [label="Підсумок: список покупок,\nзагальна ціна, бюджет"];
+  save   [label="Зберегти / поділитися\nсписком"];
+  end    [label="Кінець: готовий список\nдля магазину", fillcolor="#C4DC9A", penwidth=2];
+
+  start -> empty;
+  empty -> es [label=" так "];
+  empty -> slots [label=" ні "];
+  es -> slots;
+  slots -> cat -> list -> card -> addb -> check -> ok;
+  ok -> err  [label=" ні "];
+  err -> list [label=" замінити деталь ", style=dashed];
+  ok -> full [label=" так "];
+  full -> cat [label=" ні: наступний слот ", style=dashed];
+  full -> psu [label=" так "];
+  psu -> warn [label=" ні "];
+  warn -> list [label=" ", style=dashed];
+  psu -> sum [label=" так "];
+  sum -> save -> end;
+}

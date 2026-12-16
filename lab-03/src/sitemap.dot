@@ -1,0 +1,73 @@
+// PC Buddy — інформаційна архітектура та карта екранів (App Screen Map)
+// Рендер: dot -Tsvg sitemap.dot -o ../sitemap.svg
+digraph sitemap {
+  graph [rankdir=TB, splines=ortho, nodesep=0.25, ranksep=0.45, bgcolor="#F4F6EF", pad=0.4,
+         fontname="Inter", fontsize=22, labelloc=t, label=<<b>PC Buddy — карта екранів (App Screen Map)</b>>];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=13, margin="0.18,0.08",
+         color="#5A6861", penwidth=1.6, fillcolor="#FFFFFF", fontcolor="#14161C"];
+  edge  [color="#5A6861", penwidth=1.4, arrowsize=0.7, fontname="Inter", fontsize=11];
+
+  // Вхід
+  splash     [label="Заставка\n(Splash)", fillcolor="#14161C", fontcolor="#CAD5B7", color="#14161C"];
+  onboarding [label="Онбординг\n(лише перший запуск)\n«З чого почати», вибір рівня", style="rounded,filled,dashed"];
+  tabbar     [label="Глобальна навігація: 5 вкладок\n(мобільний — нижня панель, десктоп — ліва бічна)", shape=box, style="filled", fillcolor="#5A6861", fontcolor="#FFFFFF", color="#5A6861", fontsize=14];
+
+  splash -> onboarding [style=dashed, xlabel=" 1-й запуск ", fontname="Inter"];
+  splash -> tabbar;
+  onboarding -> tabbar;
+
+  // Рівень 1 — розділи
+  node [fillcolor="#C4DC9A", color="#5A6861", fontsize=14];
+  home   [label="Головна"];
+  learn  [label="Навчання"];
+  build  [label="Моя збірка"];
+  glossary [label="Словник"];
+  profile [label="Профіль"];
+  tabbar -> {home learn build glossary profile};
+  { rank=same; home -> learn -> build -> glossary -> profile [style=invis]; }
+
+  // Рівень 2–4
+  node [fillcolor="#FFFFFF", fontsize=12];
+  h1 [label="Продовжити урок"];
+  h2 [label="Рекомендовані теми"];
+  h3 [label="Тест дня (1 питання)"];
+  home -> h1; home -> h2; home -> h3;
+
+  l1 [label="Каталог тем\n(8 комплектуючих)"];
+  l2 [label="Тема\n(напр. «Процесор»)\nсписок уроків"];
+  l3 [label="Урок\nкроки + інтерактивна схема"];
+  l4 [label="Міні-тест\n(5 питань)"];
+  l5 [label="Результат\nбали, бейдж, помилки"];
+  l6 [label="Гайд «Збираємо ПК»\nпокрокова інструкція"];
+  learn -> l1 -> l2 -> l3 -> l4 -> l5;
+  learn -> l6;
+
+  b1 [label="Слоти збірки\n(CPU, MB, RAM, GPU…)"];
+  b2 [label="Каталог деталей\nфільтр: бюджет, бренд"];
+  b3 [label="Картка деталі\nхарактеристики «по-людськи»"];
+  b4 [label="Перевірка сумісності\n(автоматично)"];
+  b5 [label="Підсумок збірки\nсписок покупок, ціна"];
+  build -> b1 -> b2 -> b3 -> b4 -> b5;
+
+  g1 [label="Пошук терміна"];
+  g2 [label="Картка терміна\n+ повʼязані уроки"];
+  glossary -> g1 -> g2;
+
+  p1 [label="Прогрес і бейджі"];
+  p2 [label="Налаштування\nтема, розмір шрифту"];
+  p3 [label="Режим вчителя\nпоказ і тест для класу"];
+  p4 [label="Про застосунок\n(версія, автор)"];
+  profile -> p1; profile -> p2; profile -> p3; profile -> p4;
+
+  // Наскрізні елементи (оверлеї)
+  node [shape=note, style="filled", fillcolor="#EEF3E4", color="#9FAA98", fontsize=11];
+  tip [label="Оверлей: підказка терміна\n(доступна з будь-якого уроку)"];
+  l3 -> tip [style=dotted, arrowhead=none, color="#9FAA98"];
+  g2 -> tip [style=dotted, arrowhead=none, color="#9FAA98"];
+
+  // Перехресні звʼязки
+  edge [style=dashed, color="#B4533F", constraint=false, fontcolor="#B4533F", fontsize=11, fontname="Inter"];
+  h1 -> l3 [xlabel=" 1 клік "];
+  l5 -> b1 [xlabel=" «Додати у збірку» "];
+  b3 -> l2 [xlabel=" «Що це?» "];
+}
