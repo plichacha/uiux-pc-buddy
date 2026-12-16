@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PC Buddy — застосунок для вивчення комплектуючих комп'ютера">
+  <title>PC Buddy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" id="favicon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Екран-заставка -->
+  <section id="splash" class="splash" aria-label="Завантаження PC Buddy">
+    <img class="splash__logo" data-logo src="assets/pc-buddy-logo.svg" alt="Логотип PC Buddy" width="220" height="221">
+    <h1 class="splash__title"><span class="accent">PC</span> Buddy</h1>
+    <p class="splash__tagline">вивчай комп’ютер зсередини</p>
+    <div class="progress" role="progressbar" aria-label="Завантаження" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress__bar" id="progressBar"></div>
+    </div>
+    <p class="splash__status" id="splashStatus">Підключаємо процесор…</p>
+    <p class="splash__version">версія <span data-version></span></p>
+  </section>
+
+  <!-- Головний екран -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img data-logo src="assets/pc-buddy-logo.svg" alt="" width="40" height="40">
+        <span class="brand__name"><span class="accent">PC</span> Buddy</span>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="themeToggle" type="button" aria-label="Змінити тему">
+          <span class="theme-icon" aria-hidden="true"></span><span id="themeLabel">Тема</span>
+        </button>
+        <button class="btn btn--primary" id="aboutOpen" type="button">Про застосунок</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <p class="hero__kicker">Привіт! Я Buddy</p>
+          <h2 class="hero__title">Що всередині твого комп’ютера?</h2>
+          <p class="hero__text">Обери компонент — і я розповім, навіщо він потрібен, як виглядає і на що звертати увагу при виборі.</p>
+        </div>
+        <img class="hero__logo" data-logo src="assets/pc-buddy-logo.svg" alt="" width="150" height="151">
+      </section>
+
+      <h3 class="section-title">Комплектуючі</h3>
+      <ul class="cards" id="cards"></ul>
+    </main>
+
+    <footer class="footer">
+      <span><span class="accent-text">PC Buddy</span> v<span data-version></span></span>
+      <span>© <span data-year></span> <span data-author></span></span>
+    </footer>
+  </div>
+
+  <!-- Діалог «Про застосунок» -->
+  <dialog id="aboutDialog" class="about" aria-labelledby="aboutTitle">
+    <img data-logo src="assets/pc-buddy-logo.svg" alt="Логотип PC Buddy" width="120" height="121">
+    <h2 id="aboutTitle"><span class="accent">PC</span> Buddy</h2>
+    <p class="about__tagline">Застосунок для вивчення комплектуючих комп’ютера</p>
+    <dl class="about__list">
+      <dt>Версія</dt><dd data-version></dd>
+      <dt>Автор</dt><dd data-author></dd>
+      <dt>Рік</dt><dd data-year></dd>
+      <dt>Дисципліна</dt><dd>UI/UX дизайн, ХАІ, каф. 603</dd>
+      <dt>Технології</dt><dd>HTML5, CSS3, JavaScript (ES2020)</dd>
+    </dl>
+    <form method="dialog">
+      <button class="btn btn--primary" type="submit">Закрити</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
