@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>PC Buddy — карта шляху користувача (Марко)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sheet">
+<header class="sheet__head">
+  <img src="pc-buddy-logo.svg" alt="" width="56" height="56">
+  <div>
+    <h1>Карта шляху користувача (User Journey Map)</h1>
+    <p>PC Buddy · Марко Ковальчук · мета: вперше самостійно підібрати й зібрати ігровий ПК</p>
+  </div>
+</header>
+
+<table class="ujm">
+  <thead>
+    <tr>
+      <th style="width:150px">Етап</th>
+      <th>1. Усвідомлення<small>вирішив зібрати ПК</small></th>
+      <th>2. Пошук інформації<small>YouTube, форуми, друзі</small></th>
+      <th>3. Навчання в PC Buddy<small>уроки про комплектуючі</small></th>
+      <th>4. Підбір збірки<small>перевірка сумісності</small></th>
+      <th>5. Купівля та збирання<small>магазин, вдома</small></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Дії</th>
+      <td>Порахував накопичені гроші, подивився збірки друзів, обговорив з батьками</td>
+      <td>Дивиться огляди, гортає форуми, питає в Discord «яку відеокарту брати»</td>
+      <td>Встановлює PC Buddy, проходить короткі уроки «Процесор», «Материнська плата», «RAM», тести</td>
+      <td>Додає деталі в «Мою збірку», бачить попередження про несумісний сокет, міняє плату</td>
+      <td>Іде в магазин зі списком, вдома збирає ПК за покроковою інструкцією Buddy</td>
+    </tr>
+    <tr>
+      <th>Думки</th>
+      <td>«Хочу свій комп, як у друзів!»</td>
+      <td>«Нічого не зрозуміло, усі радять різне»</td>
+      <td>«О, тепер ясно, навіщо сокет»</td>
+      <td>«Добре, що мене попередили»</td>
+      <td>«Я зібрав його сам!»</td>
+    </tr>
+    <tr>
+      <th>Емоції</th>
+      <td class="curve" colspan="5">
+        <svg viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet" aria-label="Крива емоцій">
+          <line x1="0" y1="85" x2="1000" y2="85" stroke="#D9DFCF" stroke-dasharray="6 6"/>
+          <path d="M100 45 C 200 45, 220 140, 300 140 S 420 75, 500 70 S 620 55, 700 58 S 820 20, 900 22" fill="none" stroke="#5A6861" stroke-width="4"/>
+          <g font-family="Nunito, sans-serif" font-size="12" font-weight="800" text-anchor="middle">
+            <circle cx="100" cy="45" r="11" fill="#C4DC9A" stroke="#14161C" stroke-width="2"/><text x="100" y="22">натхнення 7/10</text>
+            <circle cx="300" cy="140" r="11" fill="#E8A090" stroke="#14161C" stroke-width="2"/><text x="300" y="166">розгубленість 3/10</text>
+            <circle cx="500" cy="70" r="11" fill="#C4DC9A" stroke="#14161C" stroke-width="2"/><text x="500" y="47">цікавість 6/10</text>
+            <circle cx="700" cy="58" r="11" fill="#C4DC9A" stroke="#14161C" stroke-width="2"/><text x="700" y="35">впевненість 7/10</text>
+            <circle cx="900" cy="22" r="11" fill="#C4DC9A" stroke="#14161C" stroke-width="2"/><text x="900" y="56">гордість 9/10</text>
+          </g>
+        </svg>
+      </td>
+    </tr>
+    <tr>
+      <th>Больові точки</th>
+      <td class="pain">Не знає, з чого почати і скільки це коштує</td>
+      <td class="pain">Жаргон, довгі відео, суперечливі поради — найнижча точка</td>
+      <td class="pain">Ризик кинути, якщо уроки довгі й нудні</td>
+      <td class="pain">Страх купити несумісне, складно порівнювати ціни</td>
+      <td class="pain">Боїться пошкодити деталі під час збирання</td>
+    </tr>
+    <tr>
+      <th>Можливості для PC Buddy</th>
+      <td class="opp">Стартовий екран «З чого почати» і словник термінів</td>
+      <td class="opp">Пояснення простими словами від Buddy, уроки по 3–5 хв</td>
+      <td class="opp">Прогрес, міні-тести, бейджі за пройдені уроки</td>
+      <td class="opp">Конструктор «Моя збірка» з автоматичною перевіркою сумісності</td>
+      <td class="opp">Покрокова інструкція зі схемами і чек-листом «перед першим увімкненням»</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
