@@ -1,0 +1,42 @@
+// Error / Empty States Flow — обробка помилок і нетипових дій
+digraph flow4 {
+  graph [rankdir=LR, bgcolor="#F4F6EF", pad=0.4, nodesep=0.3, ranksep=0.5, fontname="Inter", fontsize=20,
+         labelloc=t, label=<<b>Error / Empty States Flow</b><br/><font point-size="13">Що бачить користувач, коли «щось пішло не так», і як повертається до мети</font>>];
+  node  [fontname="Inter", fontsize=12, penwidth=1.5, color="#5A6861", style="rounded,filled", fillcolor="#FFFFFF", shape=box, margin="0.16,0.07"];
+  edge  [fontname="Inter", fontsize=11, color="#5A6861", penwidth=1.3, arrowsize=0.7, fontcolor="#2B302D"];
+
+  // 5. Вихід з тесту
+  e5a [label="Натискає «Назад»\nпосеред тесту"];
+  e5b [label="Є відповіді", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  e5c [label="Діалог: «Вийти? Прогрес\nзбережеться» — Вийти / Залишитись", fillcolor="#FFF6E0", color="#C99A2E"];
+  e5d [label="Тема (прогрес збережено)\nабо продовження тесту", fillcolor="#C4DC9A"];
+  e5a -> e5b -> e5c -> e5d;
+  // 4. Нічого не знайдено
+  e4a [label="Шукає «оперативка»\nу словнику"];
+  e4b [label="0 результатів", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  e4c [label="EMPTY: «Не знайшли»\n+ синоніми: «Можливо, RAM?»", fillcolor="#EEF3E4", style="rounded,filled,dashed"];
+  e4d [label="Картка терміна «RAM»", fillcolor="#C4DC9A"];
+  e4a -> e4b -> e4c -> e4d;
+
+  // 3. Немає інтернету
+  e3a [label="Відкриває новий урок"];
+  e3b [label="Немає мережі", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  e3c [label="ERROR: «Немає звʼязку»\n«Спробувати ще» / «Завантажені уроки»", fillcolor="#FBF1EF", color="#B4533F"];
+  e3d [label="Офлайн-уроки\nабо повтор запиту", fillcolor="#C4DC9A"];
+  e3a -> e3b -> e3c -> e3d;
+
+  // 2. Несумісна деталь
+  e2a [label="Додає плату до процесора"];
+  e2b [label="Сокети різні", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  e2c [label="ERROR: червона рамка слота,\nпояснення + «Показати сумісні»", fillcolor="#FBF1EF", color="#B4533F"];
+  e2d [label="Відфільтрований каталог\n(лише сумісні)", fillcolor="#C4DC9A"];
+  e2a -> e2b -> e2c -> e2d;
+
+  // 1. Порожня збірка
+  e1a [label="Відкриває «Моя збірка»"];
+  e1b [label="Немає жодної деталі", shape=diamond, style=filled, fillcolor="#EEF3E4", margin="0.05,0.03"];
+  e1c [label="EMPTY: «Тут буде твій ПК»\nкнопка «Почати з процесора»", fillcolor="#EEF3E4", style="rounded,filled,dashed"];
+  e1d [label="Каталог процесорів", fillcolor="#C4DC9A"];
+  e1a -> e1b -> e1c -> e1d;
+
+}

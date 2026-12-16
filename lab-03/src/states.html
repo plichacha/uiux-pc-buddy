@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>PC Buddy — Empty / Error states</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap");
+  :root { --night:#14161C; --surface:#1E2129; --surface2:#262A33; --sage:#5A6861; --lime:#C4DC9A; --mist:#CAD5B7; --strong:#EEF2E6; --muted:#9FAA98; --border:#2F343D; --red:#E8806A; --amber:#E8C47A;
+          --font:"Nunito","Segoe UI","DM Sans",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:36px 40px 44px; background:#F4F6EF; font-family:var(--font); color:#2B302D; }
+  h1 { margin:0 0 4px; font-size:28px; font-weight:800; color:var(--night); }
+  .sub { margin:0 0 26px; color:var(--sage); font-weight:600; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { margin-top:12px; text-align:center; font-weight:700; color:var(--night); font-size:15px; }
+  figcaption span { display:block; font-weight:600; color:var(--sage); font-size:13px; }
+  .phone { width:340px; height:690px; border-radius:36px; background:var(--night); border:8px solid #2A2D33; position:relative; overflow:hidden; color:var(--mist); display:flex; flex-direction:column; }
+  .status { height:30px; display:flex; justify-content:space-between; padding:8px 22px 0; font-size:12px; color:var(--muted); }
+  .appbar { display:flex; align-items:center; gap:10px; padding:10px 18px 12px; border-bottom:1px solid var(--border); }
+  .appbar img { width:30px; height:30px; border-radius:8px; }
+  .appbar b { font-size:19px; color:var(--strong); }
+  .appbar .back { font-size:20px; color:var(--muted); margin-right:2px; }
+  .content { flex:1; padding:16px 18px; overflow:hidden; }
+  .tabs { display:flex; justify-content:space-around; border-top:1px solid var(--border); padding:9px 4px 14px; background:#171920; }
+  .tab { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10.5px; color:var(--muted); font-weight:700; }
+  .tab i { width:22px; height:22px; border-radius:7px; border:2px solid var(--muted); display:block; }
+  .tab.on { color:var(--lime); }
+  .tab.on i { border-color:var(--lime); background:rgba(196,220,154,.18); }
+  .center { display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:center; height:100%; gap:10px; }
+  .center img { width:120px; height:120px; border-radius:30px; }
+  .title { font-size:21px; font-weight:800; color:var(--strong); margin:6px 0 0; }
+  .text { font-size:14px; line-height:1.5; color:var(--muted); margin:0; }
+  .btn { display:inline-block; border-radius:12px; padding:11px 18px; font-weight:800; font-size:14px; background:var(--lime); color:var(--night); }
+  .btn.ghost { background:transparent; border:1px solid var(--border); color:var(--strong); }
+  .slot { display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:14px; background:var(--surface); border:1px solid var(--border); margin-bottom:9px; font-size:14px; }
+  .slot .chip { font-size:11px; font-weight:800; padding:3px 8px; border-radius:7px; background:var(--surface2); color:var(--lime); width:44px; text-align:center; }
+  .slot .name { flex:1; color:var(--strong); font-weight:700; }
+  .slot .ok { color:var(--lime); font-weight:800; }
+  .slot.err { border:2px solid var(--red); background:#2A1E1E; }
+  .slot.err .chip { color:var(--red); }
+  .slot.empty .name { color:var(--muted); font-weight:600; }
+  .alert { border-radius:14px; background:#2A1E1E; border:1px solid #5A2E28; padding:12px 13px; margin:4px 0 12px; }
+  .alert b { color:#F2A493; font-size:14px; display:block; margin-bottom:4px; }
+  .alert p { margin:0; font-size:13px; line-height:1.45; color:#E7CFC9; }
+  .sugg { font-size:12px; font-weight:800; letter-spacing:.05em; color:var(--muted); text-transform:uppercase; margin:6px 0 8px; }
+  .alt { display:flex; justify-content:space-between; padding:9px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--border); font-size:13px; margin-bottom:7px; color:var(--strong); }
+  .alt span { color:var(--lime); font-weight:800; }
+  .search { display:flex; align-items:center; gap:8px; padding:11px 13px; border-radius:14px; background:var(--surface); border:2px solid var(--sage); color:var(--strong); font-size:15px; margin-bottom:14px; }
+  .search::before { content:""; width:13px; height:13px; border:2px solid var(--muted); border-radius:50%; }
+  .pill { display:inline-block; margin:4px; padding:7px 12px; border-radius:20px; background:var(--surface2); color:var(--lime); font-weight:800; font-size:13px; }
+  .icon-off { width:96px; height:96px; border-radius:50%; background:var(--surface2); display:grid; place-items:center; font-size:44px; color:var(--amber); font-weight:800; }
+  .budget { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin:4px 0 10px; }
+  .bar { height:8px; border-radius:6px; background:var(--surface2); overflow:hidden; margin-bottom:14px; }
+  .bar i { display:block; height:100%; width:46%; background:var(--lime); }
+</style>
+</head>
+<body>
+<h1>PC Buddy — граничні стани інтерфейсу (Empty / Error States)</h1>
+<p class="sub">Практична робота №3 · макети в темній темі · нижня панель — глобальна навігація з 5 вкладок</p>
+
+<div class="row">
+  <!-- 1. Empty: Моя збірка -->
+  <figure>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>LTE ▮▮▮</span></div>
+      <div class="appbar"><img src="pc-buddy-logo.svg" alt=""><b>Моя збірка</b></div>
+      <div class="content">
+        <div class="center">
+          <img src="pc-buddy-logo.svg" alt="">
+          <p class="title">Тут буде твій перший ПК</p>
+          <p class="text">Поки що жодної деталі. Почнімо з процесора — від нього залежить, яку плату й памʼять можна взяти.</p>
+          <span class="btn">Почати з процесора</span>
+          <span class="btn ghost">Вказати бюджет</span>
+        </div>
+      </div>
+      <div class="tabs"><div class="tab"><i></i>Головна</div><div class="tab"><i></i>Навчання</div><div class="tab on"><i></i>Збірка</div><div class="tab"><i></i>Словник</div><div class="tab"><i></i>Профіль</div></div>
+    </div>
+    <figcaption>Empty State<span>порожня «Моя збірка» — заклик до дії</span></figcaption>
+  </figure>
+
+  <!-- 2. Error: несумісність -->
+  <figure>
+    <div class="phone">
+      <div class="status"><span>9:42</span><span>LTE ▮▮▮</span></div>
+      <div class="appbar"><img src="pc-buddy-logo.svg" alt=""><b>Моя збірка</b></div>
+      <div class="content">
+        <div class="budget"><span>Бюджет: 28 000 ₴</span><span>використано 46 %</span></div>
+        <div class="bar"><i></i></div>
+        <div class="slot"><span class="chip">CPU</span><span class="name">Ryzen 5 7600</span><span class="ok">✓</span></div>
+        <div class="slot err"><span class="chip">MB</span><span class="name">B760 (LGA1700)</span><span style="color:var(--red);font-weight:800">✕</span></div>
+        <div class="alert"><b>Плата не підходить до процесора</b><p>Процесор має сокет AM5, а плата — LGA1700. Їх фізично неможливо зʼєднати.</p></div>
+        <div class="sugg">Сумісні плати у твоєму бюджеті</div>
+        <div class="alt">B650 Gaming (AM5)<span>5 400 ₴</span></div>
+        <div class="alt">A620M (AM5)<span>3 900 ₴</span></div>
+        <div class="slot empty"><span class="chip">RAM</span><span class="name">Оперативна памʼять — обери</span></div>
+      </div>
+      <div class="tabs"><div class="tab"><i></i>Головна</div><div class="tab"><i></i>Навчання</div><div class="tab on"><i></i>Збірка</div><div class="tab"><i></i>Словник</div><div class="tab"><i></i>Профіль</div></div>
+    </div>
+    <figcaption>Error State<span>несумісна деталь + готові варіанти виправлення</span></figcaption>
+  </figure>
+
+  <!-- 3. Error: немає мережі -->
+  <figure>
+    <div class="phone">
+      <div class="status"><span>9:43</span><span>немає мережі</span></div>
+      <div class="appbar"><span class="back">‹</span><b>Відеокарта · Урок 2</b></div>
+      <div class="content">
+        <div class="center">
+          <div class="icon-off">!</div>
+          <p class="title">Немає звʼязку</p>
+          <p class="text">Не вдалося завантажити урок. Перевір інтернет або відкрий уроки, які вже збережені на телефоні.</p>
+          <span class="btn">Спробувати ще раз</span>
+          <span class="btn ghost">Завантажені уроки (6)</span>
+        </div>
+      </div>
+      <div class="tabs"><div class="tab"><i></i>Головна</div><div class="tab on"><i></i>Навчання</div><div class="tab"><i></i>Збірка</div><div class="tab"><i></i>Словник</div><div class="tab"><i></i>Профіль</div></div>
+    </div>
+    <figcaption>Error State<span>урок не завантажився — офлайн-альтернатива</span></figcaption>
+  </figure>
+
+  <!-- 4. Empty: пошук -->
+  <figure>
+    <div class="phone">
+      <div class="status"><span>9:44</span><span>LTE ▮▮▮</span></div>
+      <div class="appbar"><img src="pc-buddy-logo.svg" alt=""><b>Словник</b></div>
+      <div class="content">
+        <div class="search">оперативка</div>
+        <div class="center" style="height:auto;padding-top:34px">
+          <img src="pc-buddy-logo.svg" alt="" style="width:96px;height:96px;border-radius:24px">
+          <p class="title">Такого слова ще немає</p>
+          <p class="text">Але, здається, ти шукаєш:</p>
+          <div><span class="pill">RAM</span><span class="pill">Оперативна памʼять</span><span class="pill">DDR5</span></div>
+          <p class="text" style="margin-top:10px">Немає потрібного? <b style="color:var(--lime)">Запропонуй термін</b></p>
+        </div>
+      </div>
+      <div class="tabs"><div class="tab"><i></i>Головна</div><div class="tab"><i></i>Навчання</div><div class="tab"><i></i>Збірка</div><div class="tab on"><i></i>Словник</div><div class="tab"><i></i>Профіль</div></div>
+    </div>
+    <figcaption>Empty State<span>нічого не знайдено — підказки-синоніми</span></figcaption>
+  </figure>
+</div>
+</body>
+</html>
