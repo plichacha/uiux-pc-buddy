@@ -72,9 +72,9 @@ def z_pattern():
         badge(d, p, i, c)
     d.rounded_rectangle([hx - 8, hy - 8, hx + hw + 8, hy + hh + 8], radius=14, outline=(43, 138, 62, 255), width=5)
     label(d, (bx, by + bh + 24), '1. Логотип і розділи: контекст', (25, 113, 194, 255))
-    label(d, (ax + aw - 32, ay + ah + 34), '2. Тема і «Про застосунок»', (25, 113, 194, 255), anchor='ra')
+    label(d, (ax + aw - 32, ay + ah + 34), '2. Пошук і перемикач теми', (25, 113, 194, 255), anchor='ra')
     label(d, (hx + hw, hy + hh + 20), 'CTA «Продовжити урок» на верхній лінії Z', (43, 138, 62, 255), anchor='ra')
-    label(d, (cx - 136, p3[1] + 36), '3. «Моя збірка»: стан і дії', (230, 119, 0, 255))
+    label(d, (cx, p3[1] + 36), '3. «Моя збірка»: стан і дії', (230, 119, 0, 255))
     label(d, (tx + tw, ty - 48), '4. Кінцева дія: «Відповісти»', (43, 138, 62, 255), anchor='ra')
     Image.alpha_composite(base, ov).convert('RGB').save(S / 'pattern-z-home.png')
 
@@ -146,7 +146,7 @@ def adaptive():
     canvas.paste(d_img, (pad, 80))
     canvas.paste(m_img, (pad * 2 + d_img.width, 80))
     dr = ImageDraw.Draw(canvas)
-    dr.text((pad, 30), 'Desktop 1440 px — 12 колонок, верхня навігація', font=font(28), fill=(238, 242, 230))
+    dr.text((pad, 30), 'Desktop 1440 px — 12 колонок, бічна навігація', font=font(28), fill=(238, 242, 230))
     dr.text((pad * 2 + d_img.width, 30), 'Mobile 390 px', font=font(28), fill=(238, 242, 230))
     canvas.save(S / 'adaptive-home.png')
 

@@ -1,7 +1,7 @@
 /* PC Buddy — Lo-Fi вайрфрейми у стилі застосунку (ПЗ4)
    Палітра й шрифт — як у lab-01: Night #14161C, Circuit Sage #5A6861, Buddy Lime #C4DC9A, Chip Mist #CAD5B7; Nunito.
    Модульна сітка 8pt: усі розміри й відступи кратні 8 (мікровідступ 4).
-   Desktop 1440: робоча зона 1184 по центру = 32 + 12×64 + 11×32 + 32 (поля по 128 з боків).
+   Desktop 1440: бічна панель 256 + робоча зона 1184 = 32 + 12×64 + 11×32 + 32 (навігація як у ПЗ3).
    Mobile 390: 4 колонки, поля 16, gutter 16. */
 
 :root {
@@ -68,24 +68,27 @@ a { color: inherit; text-decoration: none; }
 .wrap { flex-wrap: wrap; }
 .grow { flex: 1; }
 
-/* ---------- DESKTOP 1440 (верхня шапка, як у lab-01) ---------- */
-.d-frame { width: 1440px; min-height: 1024px; margin: 0 auto; background: var(--bg); display: flex; flex-direction: column; }
+/* ---------- DESKTOP 1440 (ліва бічна панель, як у ПЗ3) ---------- */
+.d-frame { width: 1440px; min-height: 1024px; margin: 0 auto; background: var(--bg); display: flex; }
+.side { width: 256px; flex: none; background: #171920; border-right: 1px solid var(--border); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s5); }
+.brand { display: flex; align-items: center; gap: var(--s3); height: 40px; font-size: 22px; font-weight: 800; color: var(--strong); }
+.nav { display: flex; flex-direction: column; gap: var(--s2); }
+.nav a { height: 48px; display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s3); border-radius: var(--r-btn); font-weight: 700; color: var(--muted); }
+.nav a i { width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 7px; flex: none; }
+.nav a.on { background: var(--surface2); color: var(--lime); }
+.nav a.on i { border-color: var(--lime); background: rgba(196, 220, 154, .18); }
+.side .foot { margin-top: auto; font-size: 12px; line-height: 16px; color: var(--muted); }
+.side .foot b { color: var(--strong); }
+.main { width: 1184px; flex: none; display: flex; flex-direction: column; }
 .topbar { height: 72px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s5); border-bottom: 1px solid var(--border); }
-.brand { display: flex; align-items: center; gap: var(--s3); font-size: 24px; font-weight: 800; color: var(--strong); }
-.tabs-top { display: flex; gap: var(--s2); }
-.tabs-top a { height: 40px; display: flex; align-items: center; padding: 0 var(--s3); border-radius: var(--r-btn); font-weight: 700; color: var(--muted); }
-.tabs-top a.on { background: var(--surface2); color: var(--lime); }
 .actions { display: flex; align-items: center; gap: var(--s2); }
 .theme-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--lime); box-shadow: inset -5px -3px 0 0 var(--surface); }
-.subbar { height: 64px; display: flex; align-items: center; justify-content: space-between; width: 1184px; margin: 0 auto; padding: 0 var(--s5); }
 .crumbs { font-size: 14px; color: var(--muted); }
 .crumbs b { color: var(--strong); }
-.search { width: 352px; height: 40px; border: 1px solid var(--border); border-radius: var(--r-btn); display: flex; align-items: center; padding: 0 var(--s3); color: var(--muted); font-size: 14px; gap: var(--s2); background: var(--surface); }
+.search { width: 320px; height: 40px; border: 1px solid var(--border); border-radius: var(--r-btn); display: flex; align-items: center; padding: 0 var(--s3); color: var(--muted); font-size: 14px; gap: var(--s2); background: var(--surface); }
 .search::before { content: ""; width: 12px; height: 12px; border: 2px solid var(--muted); border-radius: 50%; }
-.footer { height: 56px; flex: none; margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s5); border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-.footer b { color: var(--strong); }
 
-.grid12 { position: relative; width: 1184px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, 64px); column-gap: 32px; row-gap: 32px; padding: 0 32px 32px; align-items: start; }
+.grid12 { position: relative; width: 1184px; display: grid; grid-template-columns: repeat(12, 64px); column-gap: 32px; row-gap: 32px; padding: 32px; align-items: start; }
 .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; }
 .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s9 { grid-column: span 9; } .s12 { grid-column: span 12; }
 
@@ -112,7 +115,7 @@ a { color: inherit; text-decoration: none; }
   background: repeating-linear-gradient(to bottom, rgba(116, 192, 252, .14) 0 1px, transparent 1px 8px); }
 .grid-on .grid4::before { content: ""; position: absolute; top: 0; bottom: 0; left: 16px; right: 16px; pointer-events: none; z-index: 5;
   background: repeating-linear-gradient(to right, rgba(255, 107, 107, .14) 0 calc((100% - 48px) / 4), transparent calc((100% - 48px) / 4) calc((100% - 48px) / 4 + 16px)); }
-.grid-on .topbar, .grid-on .appbar, .grid-on .status, .grid-on .subbar { outline: 1px dashed rgba(116, 192, 252, .6); outline-offset: -1px; }
+.grid-on .topbar, .grid-on .side, .grid-on .appbar, .grid-on .status { outline: 1px dashed rgba(116, 192, 252, .6); outline-offset: -1px; }
 
 /* ---------- службова панель прототипу ---------- */
 .proto { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 50; }

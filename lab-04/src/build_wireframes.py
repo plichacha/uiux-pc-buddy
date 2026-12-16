@@ -53,21 +53,21 @@ def page(name, mode, body):
 LOGO = '<img class="logo-img" src="../assets/pc-buddy-logo.svg" alt="PC Buddy" width="{0}" height="{0}">'
 
 
-def d_shell(active, sub_left, content):
-    """Шапка як у lab-01: логотип, вкладки розділів, тема, «Про застосунок»."""
-    tabs = ''.join(link(href, label, 'on' if label == active else '') for label, href in NAV)
+def d_shell(active, top_left, content):
+    """Ліва бічна панель з 5 розділами (навігаційна модель з ПЗ3) + верхня панель робочої зони."""
+    nav = ''.join(link(href, f'<i></i>{label}', 'on' if label == active else '') for label, href in NAV)
     return f'''<div class="d-frame">
-  <header class="topbar">
+  <aside class="side">
     {link('home.html', LOGO.format(40) + '<span><span class="accent">PC</span> Buddy</span>', 'brand')}
-    <nav class="tabs-top">{tabs}</nav>
-    <div class="actions">
-      {link(None, '<span class="theme-dot"></span>Світла тема', 'btn sec')}
-      {link(None, 'Про застосунок', 'btn')}
-    </div>
-  </header>
-  <div class="subbar">{sub_left}<div class="search">Пошук: деталі, терміни, уроки</div></div>
-  <main class="grid12">{content}</main>
-  <footer class="footer"><span><b>PC Buddy</b> v1.0.0</span><span>© 2026 Нестерук Ірина</span></footer>
+    <nav class="nav">{nav}</nav>
+    <div class="foot"><b>PC Buddy</b> v1.0.0<br>© 2026 Нестерук Ірина</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">{top_left}
+      <div class="actions"><div class="search">Пошук: деталі, терміни, уроки</div>{link(None, '<span class="theme-dot"></span>Світла тема', 'btn sec')}</div>
+    </header>
+    <main class="grid12">{content}</main>
+  </div>
 </div>'''
 
 
