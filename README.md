@@ -12,3 +12,4 @@
 | [lab-03](lab-03/) | Структура взаємодії: карта екранів, User Flows, навігація |
 | [lab-04](lab-04/) | Компонування UI: Lo-Fi вайрфрейми, сітка 8pt / 12 колонок, клікабельний прототип |
 | [lab-05](lab-05/) | Hi-Fi прототип за Material Design 3, оцінка GOMS/KLM, закон Фіттса, WCAG 2.1 AA |
+| [lab-06](lab-06/) | Бібліотека компонентів (Variants, Properties, Auto Layout), usability-тестування: Think Aloud, Completion Rate, Time on Task, SUS |

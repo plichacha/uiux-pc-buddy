@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Buddy — бібліотека компонентів (ПЗ6)</title>
+<link rel="icon" href="pc-buddy-logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="md3.css">
+<style>
+  body { padding: 40px 48px 80px; overflow: auto; }
+  main { max-width: 1320px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  header img { width: 48px; height: 48px; }
+  section { margin-top: 48px; }
+  h2 { font-size: 22px; line-height: 28px; margin: 0 0 4px; }
+  .lead { color: var(--on-surface-variant); font-size: 14px; margin: 0 0 20px; max-width: 900px; }
+  .set { background: var(--surface-container-low); border: 1px dashed #8E7CC3; border-radius: 8px; padding: 24px; position: relative; }
+  .set::before { content: attr(data-name); position: absolute; top: -10px; left: 16px; background: var(--surface); color: #B9A7F0; font-size: 12px; font-weight: 800; padding: 0 6px; }
+  .vgrid { display: grid; gap: 16px 24px; align-items: center; }
+  .vlab { font-size: 11px; line-height: 14px; color: var(--on-surface-variant); font-weight: 700; }
+  .props { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
+  .props th, .props td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+  .props th { color: var(--on-surface); }
+  .props td { color: var(--on-surface-variant); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--primary); }
+  .tok { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .sw { border-radius: 12px; overflow: hidden; background: var(--surface-container); font-size: 12px; line-height: 16px; }
+  .sw div { height: 56px; }
+  .sw p { margin: 8px 12px; color: var(--on-surface-variant); }
+  .sw b { color: var(--on-surface); display: block; }
+  /* Auto Layout / resize demo */
+  .al { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .frame { border: 1px solid #F0A04B; border-radius: 4px; position: relative; }
+  .frame > .tag { position: absolute; top: -18px; left: 0; font-size: 11px; color: #F0A04B; font-weight: 800; white-space: nowrap; }
+  .gap-mark { background: rgba(240, 160, 75, .18); }
+  .rowcard { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: var(--surface-container); border-radius: 12px; }
+  .rowcard .thumb { width: 56px; height: 56px; border-radius: 8px; background: var(--surface-container-highest); flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--on-surface-variant); }
+  .rowcard .txt { flex: 1 1 auto; min-width: 0; }   /* Fill container */
+  .rowcard .txt p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rowcard .price { flex: none; font-weight: 800; }   /* Hug contents */
+  .bad .txt { flex: none; width: 260px; }            /* помилка: Fixed замість Fill */
+  .bad .txt p { white-space: normal; overflow: visible; }
+  .w-a { width: 720px; } .w-b { width: 420px; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .p-fill { background: #2E3A2E; color: #C4DC9A; } .p-hug { background: #3A3150; color: #CBB8FF; } .p-fix { background: #4A2E22; color: #F5B48A; }
+  .i18n { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .i18n .set { padding: 20px 16px; }
+  .i18n .navi { width: 248px; }
+  .i18n .chip-fixed { width: 160px; overflow: hidden; }
+  .i18n .chip-fixed span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  [dir="rtl"] { font-family: "Noto Sans Arabic", "Noto Sans", var(--font); }
+  .ms { margin-inline-start: auto; }  /* логічна властивість — дзеркалиться в RTL */
+</style>
+</head>
+<body class="shot">
+<main>
+  <header><img src="pc-buddy-logo.svg" alt="Логотип PC Buddy"><div><h1 class="headline-s">PC Buddy · бібліотека компонентів</h1><p class="body-m">ПЗ6 · Material Design 3 · Master Components, Variants, Properties, Auto Layout · Нестерук Ірина, 621п</p></div></header>
+
+  <!-- 1. Tokens -->
+  <section id="tokens">
+    <h2>1. Токени (Variables)</h2>
+    <p class="lead">Усі компоненти беруть кольори лише з колекції змінних <code>color/…</code> (ролі темної схеми MD3), відступи — зі змінних <code>space/4…32</code>, радіуси — <code>shape/xs…full</code>. Заміна значення змінної оновлює всі екземпляри.</p>
+    <div class="tok">
+      <div class="sw"><div style="background:#C4DC9A"></div><p><b>color/primary</b>#C4DC9A</p></div>
+      <div class="sw"><div style="background:#2E3A2E"></div><p><b>color/secondary-container</b>#2E3A2E</p></div>
+      <div class="sw"><div style="background:#14161C;border-bottom:1px solid #2F343D"></div><p><b>color/surface</b>#14161C</p></div>
+      <div class="sw"><div style="background:#1E2129"></div><p><b>color/surface-container</b>#1E2129</p></div>
+      <div class="sw"><div style="background:#B4BEA9"></div><p><b>color/on-surface-variant</b>#B4BEA9</p></div>
+      <div class="sw"><div style="background:#F2B8B5"></div><p><b>color/error</b>#F2B8B5</p></div>
+    </div>
+  </section>
+
+  <!-- 2. Button -->
+  <section id="button">
+    <h2>2. Master Component «Button» — 60 варіантів</h2>
+    <p class="lead">Один компонент-набір (Component Set) з трьома осями варіантів: <code>Type</code> × <code>State</code> × <code>Size</code> = 4 × 5 × 2 (на зображенні — Size=M). Кнопка зібрана в Auto Layout: горизонтальний напрям, відступи 24 / 0, проміжок 8, ширина <b>Hug</b>, висота <b>Fixed</b> 40 (M) або 48 (L).</p>
+    <div class="set" data-name="❖ Button">
+      <div class="vgrid" style="grid-template-columns: 120px repeat(5, 1fr);">
+        <span></span><span class="vlab">State=Default</span><span class="vlab">State=Hover</span><span class="vlab">State=Pressed</span><span class="vlab">State=Focused</span><span class="vlab">State=Disabled</span>
+        <span class="vlab">Type=Filled</span>
+        <span><button class="btn btn-filled state">Додати</button></span><span><button class="btn btn-filled state is-hover">Додати</button></span><span><button class="btn btn-filled state is-pressed" style="--pressed:.14">Додати</button></span><span><button class="btn btn-filled state is-focus">Додати</button></span><span><button class="btn btn-filled is-disabled">Додати</button></span>
+        <span class="vlab">Type=Tonal</span>
+        <span><button class="btn btn-tonal state">Додати</button></span><span><button class="btn btn-tonal state is-hover">Додати</button></span><span><button class="btn btn-tonal state is-pressed" style="--pressed:.14">Додати</button></span><span><button class="btn btn-tonal state is-focus">Додати</button></span><span><button class="btn btn-tonal is-disabled">Додати</button></span>
+        <span class="vlab">Type=Outlined</span>
+        <span><button class="btn btn-outlined state">Скасувати</button></span><span><button class="btn btn-outlined state is-hover">Скасувати</button></span><span><button class="btn btn-outlined state is-pressed" style="--pressed:.14">Скасувати</button></span><span><button class="btn btn-outlined state is-focus">Скасувати</button></span><span><button class="btn btn-outlined is-disabled">Скасувати</button></span>
+        <span class="vlab">Type=Text</span>
+        <span><button class="btn btn-text state">Детальніше</button></span><span><button class="btn btn-text state is-hover">Детальніше</button></span><span><button class="btn btn-text state is-pressed" style="--pressed:.14">Детальніше</button></span><span><button class="btn btn-text state is-focus">Детальніше</button></span><span><button class="btn btn-text is-disabled" style="color:rgba(238,242,230,.38)">Детальніше</button></span>
+      </div>
+    </div>
+    <table class="props">
+      <tr><th>Властивість (Component Property)</th><th>Тип</th><th>Значення / за замовчуванням</th><th>Навіщо</th></tr>
+      <tr><td><code>Type</code></td><td>Variant</td><td>Filled · Tonal · Outlined · Text</td><td>ієрархія дій: одна Filled на екран</td></tr>
+      <tr><td><code>State</code></td><td>Variant</td><td>Default · Hover · Pressed · Focused · Disabled</td><td>прототипування взаємодій (While hovering / pressing)</td></tr>
+      <tr><td><code>Size</code></td><td>Variant</td><td>M (40) · L (48)</td><td>L — для далеких цілей (висновок Фіттса з ПЗ5)</td></tr>
+      <tr><td><code>Label</code></td><td>Text</td><td>«Додати»</td><td>текст змінюється в екземплярі без відʼєднання</td></tr>
+      <tr><td><code>Show icon</code></td><td>Boolean</td><td>false</td><td>показ піктограми ліворуч від тексту</td></tr>
+      <tr><td><code>Icon</code></td><td>Instance swap</td><td>❖ Icon/plus · обмеження: набір Icon/*</td><td>заміна піктограми з бібліотеки</td></tr>
+    </table>
+  </section>
+
+  <!-- 3. other components -->
+  <section id="others">
+    <h2>3. Інші Master Components</h2>
+    <p class="lead">Кожен компонент — окремий Component Set з варіантами й властивостями. Внизу кожного блоку — його осі варіантів.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="set" data-name="❖ Filter chip">
+        <div class="row g8" style="flex-wrap:wrap;gap:8px">
+          <span class="chip state">AMD</span><span class="chip state is-hover">AMD</span><span class="chip selected state">Лише сумісні (AM5)</span><span class="chip selected state is-focus">Intel</span><span class="chip is-disabled">До 12 000 ₴</span>
+        </div>
+        <p class="vlab" style="margin-top:12px">Selected = true / false · State = Default / Hover / Focused / Disabled · Label (Text)</p>
+      </div>
+      <div class="set" data-name="❖ Nav item">
+        <div class="col" style="gap:4px;width:280px">
+          <a class="nav-item active state"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Головна</a>
+          <a class="nav-item state is-hover"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Моя збірка<span class="count">3/7</span></a>
+          <a class="nav-item state"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/></svg>Словник</a>
+        </div>
+        <p class="vlab" style="margin-top:12px">Active = true / false · State · Label (Text) · Show badge (Boolean) · Badge (Text) · Icon (Instance swap)</p>
+      </div>
+      <div class="set" data-name="❖ Text field">
+        <div class="row" style="gap:16px;align-items:flex-start;flex-wrap:wrap">
+          <label class="field" style="width:220px"><input value="28 000"><span style="position:absolute;left:12px;top:-9px;padding:0 4px;font-size:12px;line-height:16px;background:var(--surface-container-low);color:var(--on-surface-variant);font-weight:700">Бюджет, ₴</span></label>
+          <label class="field is-focus" style="width:220px"><input value="30 000"><span style="position:absolute;left:12px;top:-9px;padding:0 4px;font-size:12px;line-height:16px;background:var(--surface-container-low);color:var(--primary);font-weight:700">Бюджет, ₴</span></label>
+          <label class="field is-error" style="width:220px"><input value="5 000"><span style="position:absolute;left:12px;top:-9px;padding:0 4px;font-size:12px;line-height:16px;background:var(--surface-container-low);color:var(--error);font-weight:700">Бюджет, ₴</span><span class="support err">Від 12 900 ₴</span></label>
+        </div>
+        <p class="vlab" style="margin-top:12px">State = Enabled / Focused / Error / Disabled · Label, Value, Supporting text (Text) · Leading icon (Boolean)</p>
+      </div>
+      <div class="set" data-name="❖ Catalog row">
+        <div class="rowcard"><div class="thumb">AM5</div><div class="txt"><p class="title-m">Ryzen 5 7600</p><p class="body-m">6 ядер / 12 потоків · AM5 · 65 Вт</p><span class="badge ok" style="margin-top:4px">✓ Сумісний з платою B650</span></div><span class="price">7 600 ₴</span><button class="btn btn-tonal btn-lg state">Додати</button></div>
+        <p class="vlab" style="margin-top:12px">Compatible = true / false (→ Badge + Button State=Disabled) · вкладені екземпляри ❖ Badge і ❖ Button</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Auto Layout and Figma Issue -->
+  <section id="autolayout">
+    <h2>4. Auto Layout і «Figma Issue»: Fill / Hug / Fixed при зміні ширини</h2>
+    <p class="lead">Рядок каталогу — горизонтальний Auto Layout (padding 12/16, gap 16). Правильне налаштування: превʼю — <b>Fixed</b> 56×56, текстовий блок — <b>Fill container</b> (забирає вільне місце, довгий текст обрізається «…»), ціна й кнопка — <b>Hug contents</b>. Нижче той самий рядок при ширині фрейму 720 і 420 px; у нижньому ряду — типова помилка: текстовому блоку лишили <b>Fixed</b> 260 px.</p>
+    <div class="al">
+      <div class="frame w-a"><span class="tag">✓ Fill · ширина 720</span>
+        <div class="rowcard"><div class="thumb">AM5</div><div class="txt"><p class="title-m">AMD Ryzen 7 7800X3D із 3D V-Cache</p><p class="body-m">8 ядер / 16 потоків · AM5 · 120 Вт</p></div><span class="price">17 900 ₴</span><button class="btn btn-tonal btn-lg">Додати</button></div></div>
+      <div class="frame w-b"><span class="tag">✓ Fill · ширина 420</span>
+        <div class="rowcard"><div class="thumb">AM5</div><div class="txt"><p class="title-m">AMD Ryzen 7 7800X3D із 3D V-Cache</p><p class="body-m">8 ядер / 16 потоків · AM5 · 120 Вт</p></div><span class="price">17 900 ₴</span><button class="btn btn-tonal btn-lg">Додати</button></div></div>
+    </div>
+    <div class="al" style="margin-top:36px">
+      <div class="frame w-a"><span class="tag">✗ Fixed 260 · ширина 720 — порожнє місце</span>
+        <div class="rowcard bad"><div class="thumb">AM5</div><div class="txt"><p class="title-m">AMD Ryzen 7 7800X3D із 3D V-Cache</p><p class="body-m">8 ядер / 16 потоків · AM5 · 120 Вт</p></div><span class="price">17 900 ₴</span><button class="btn btn-tonal btn-lg">Додати</button></div></div>
+      <div class="frame w-b" style="overflow:visible"><span class="tag">✗ Fixed 260 · ширина 420 — кнопка виходить за край</span>
+        <div class="rowcard bad" style="width:max-content"><div class="thumb">AM5</div><div class="txt"><p class="title-m">AMD Ryzen 7 7800X3D із 3D V-Cache</p><p class="body-m">8 ядер / 16 потоків · AM5 · 120 Вт</p></div><span class="price">17 900 ₴</span><button class="btn btn-tonal btn-lg">Додати</button></div></div>
+    </div>
+    <div class="legend"><span class="pill p-fix">Fixed — превʼю 56×56, висота кнопки</span><span class="pill p-fill">Fill — текстовий блок, ширина рядка в списку</span><span class="pill p-hug">Hug — ціна, кнопка, бейдж, чип</span></div>
+  </section>
+
+  <!-- 5. i18n / RTL -->
+  <section id="i18n">
+    <h2>5. Локалізація (i18n) і RTL</h2>
+    <p class="lead">Ті самі компоненти з текстом чотирма мовами. Німецька — найдовші рядки (+30–40 %): кнопки з Hug ростуть, пункт навігації з Fill обрізає текст «…», чип фіксованої ширини теж обрізає мітку. Арабська — напрям RTL: Auto Layout віддзеркалюється (піктограма праворуч, лічильник ліворуч), бо відступи задано логічними властивостями.</p>
+    <div class="i18n">
+      <div class="set" data-name="uk · українська" lang="uk">
+        <div class="col" style="gap:12px;align-items:flex-start"><button class="btn btn-filled">Додати в збірку</button>
+          <a class="nav-item active navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Моя збірка<span class="count">3/7</span></a>
+          <span class="chip selected chip-fixed"><span>Лише сумісні</span></span></div></div>
+      <div class="set" data-name="en · English" lang="en">
+        <div class="col" style="gap:12px;align-items:flex-start"><button class="btn btn-filled">Add to build</button>
+          <a class="nav-item active navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>My build<span class="count">3/7</span></a>
+          <span class="chip selected chip-fixed"><span>Compatible only</span></span></div></div>
+      <div class="set" data-name="de · Deutsch (довгі рядки)" lang="de">
+        <div class="col" style="gap:12px;align-items:flex-start"><button class="btn btn-filled">Zur Konfiguration hinzufügen</button>
+          <a class="nav-item active navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">Meine PC-Konfiguration</span><span class="count">3/7</span></a>
+          <span class="chip selected chip-fixed"><span>Nur kompatible Prozessoren</span></span></div></div>
+      <div class="set" data-name="ar · العربية (RTL)" lang="ar" dir="rtl">
+        <div class="col" style="gap:12px;align-items:flex-start"><button class="btn btn-filled">أضف إلى التجميعة</button>
+          <a class="nav-item active navi" style="padding:0 16px 0 24px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>تجميعتي<span class="count" style="margin-left:0;margin-right:auto">3/7</span></a>
+          <span class="chip selected chip-fixed" style="padding-left:16px;padding-right:8px"><span>المتوافقة فقط</span></span></div></div>
+    </div>
+    <table class="props">
+      <tr><th>Перевірка</th><th>Результат</th><th>Рішення в компоненті</th></tr>
+      <tr><td>Кнопка з довгою міткою (de)</td><td>росте до 260 px, не обрізається</td><td>ширина Hug; у рядку каталогу — мітку «Додати» скорочено до одного слова, max width 160</td></tr>
+      <tr><td>Пункт навігації (de)</td><td>текст обрізається «…», лічильник лишається видимим</td><td>текст — Fill + Truncate text, лічильник — Hug</td></tr>
+      <tr><td>Чип фіксованої ширини (de)</td><td>мітка обрізається — <b>проблема</b></td><td>чипи переведено на Hug; Fixed залишено лише для демонстрації</td></tr>
+      <tr><td>RTL (ar)</td><td>порядок елементів дзеркальний, вирівнювання по правому краю</td><td>Auto Layout у Figma дзеркалиться автоматично; у коді — <code>dir="rtl"</code> і логічні властивості <code>margin-inline-start</code></td></tr>
+    </table>
+  </section>
+</main>
+</body>
+</html>
