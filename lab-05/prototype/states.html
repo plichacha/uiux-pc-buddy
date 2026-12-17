@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>PC Buddy — матриця станів компонентів (MD3)</title>
+<link rel="stylesheet" href="md3.css">
+<style>
+  body { padding: 40px 48px; }
+  table { border-collapse: separate; border-spacing: 0; }
+  th, td { padding: 16px 20px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--outline-variant); }
+  thead th { font-size: 14px; color: var(--primary); font-weight: 800; letter-spacing: .03em; }
+  tbody th { font-size: 14px; color: var(--on-surface); font-weight: 800; min-width: 200px; }
+  tbody th small { display: block; font-weight: 600; color: var(--on-surface-variant); font-size: 12px; }
+  .nav-demo { width: 220px; }
+  .card-demo { width: 200px; padding: 16px; }
+  .field-demo { width: 220px; }
+  .legend { margin: 24px 0 0; max-width: 1200px; }
+</style>
+</head>
+<body>
+<h1 class="headline-m" style="margin-bottom:4px">Матриця інтерактивних станів компонентів</h1>
+<p class="body-m" style="margin-bottom:24px">PC Buddy · Material Design 3 · темна схема від Buddy Lime #C4DC9A · state layers: hover 8 %, focus 10 % + рамка 2 px, pressed 10 %; disabled — 12 % / 38 %</p>
+<table>
+  <thead><tr><th>Компонент</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focused</th><th>Disabled</th></tr></thead>
+  <tbody>
+    <tr><th>Filled button<small>головна дія (CTA)</small></th>
+      <td><span class="btn btn-filled state">Продовжити урок</span></td>
+      <td><span class="btn btn-filled state is-hover">Продовжити урок</span></td>
+      <td><span class="btn btn-filled state is-pressed" style="--pressed:.14">Продовжити урок</span></td>
+      <td><span class="btn btn-filled state is-focus">Продовжити урок</span></td>
+      <td><span class="btn btn-filled state is-disabled">Продовжити урок</span></td></tr>
+    <tr><th>Filled tonal button<small>«Додати» в каталозі</small></th>
+      <td><span class="btn btn-tonal state">Додати</span></td>
+      <td><span class="btn btn-tonal state is-hover">Додати</span></td>
+      <td><span class="btn btn-tonal state is-pressed" style="--pressed:.14">Додати</span></td>
+      <td><span class="btn btn-tonal state is-focus">Додати</span></td>
+      <td><span class="btn btn-tonal state is-disabled">Додати</span></td></tr>
+    <tr><th>Outlined button<small>вторинна дія</small></th>
+      <td><span class="btn btn-outlined state">Змінити бюджет</span></td>
+      <td><span class="btn btn-outlined state is-hover">Змінити бюджет</span></td>
+      <td><span class="btn btn-outlined state is-pressed" style="--pressed:.14">Змінити бюджет</span></td>
+      <td><span class="btn btn-outlined state is-focus">Змінити бюджет</span></td>
+      <td><span class="btn btn-outlined state is-disabled">Змінити бюджет</span></td></tr>
+    <tr><th>Filter chip<small>фільтр каталогу (selected)</small></th>
+      <td><span class="chip selected state">Лише сумісні</span></td>
+      <td><span class="chip selected state is-hover">Лише сумісні</span></td>
+      <td><span class="chip selected state is-pressed" style="--pressed:.14">Лише сумісні</span></td>
+      <td><span class="chip selected state is-focus">Лише сумісні</span></td>
+      <td><span class="chip state is-disabled">Лише сумісні</span></td></tr>
+    <tr><th>Outlined text field<small>пошук у словнику</small></th>
+      <td><div class="field field-demo"><input value="" placeholder="сокет" readonly><label>Пошук терміна</label></div></td>
+      <td><div class="field field-demo is-hover"><input value="" placeholder="сокет" readonly><label>Пошук терміна</label></div></td>
+      <td><div class="field field-demo is-error"><input value="9 000" readonly><label>Бюджет, ₴</label><span class="support err">Мінімум 15 000 ₴</span></div></td>
+      <td><div class="field field-demo is-focus"><input value="сокет" readonly><label>Пошук терміна</label></div></td>
+      <td><div class="field field-demo is-disabled"><input value="" placeholder="сокет" readonly><label>Пошук терміна</label></div></td></tr>
+    <tr><th>Navigation drawer item<small>розділ «Моя збірка»</small></th>
+      <td><span class="nav-item nav-demo state">Моя збірка</span></td>
+      <td><span class="nav-item nav-demo state is-hover">Моя збірка</span></td>
+      <td><span class="nav-item nav-demo state is-pressed" style="--pressed:.14">Моя збірка</span></td>
+      <td><span class="nav-item nav-demo state is-focus">Моя збірка</span></td>
+      <td><span class="nav-item nav-demo active">Моя збірка <span class="count">активний</span></span></td></tr>
+    <tr><th>Filled card<small>картка теми</small></th>
+      <td><div class="card card-demo state"><b>Процесор</b><p class="body-m">5 уроків</p></div></td>
+      <td><div class="card card-demo state is-hover"><b>Процесор</b><p class="body-m">5 уроків</p></div></td>
+      <td><div class="card card-demo state is-pressed" style="--pressed:.14"><b>Процесор</b><p class="body-m">5 уроків</p></div></td>
+      <td><div class="card card-demo state is-focus"><b>Процесор</b><p class="body-m">5 уроків</p></div></td>
+      <td><div class="card card-demo" style="opacity:.38"><b>Процесор</b><p class="body-m">5 уроків</p></div></td></tr>
+  </tbody>
+</table>
+<p class="body-m legend">Примітка: у рядку текстового поля третій стовпець показує стан помилки (Error) — для поля введення MD3 не має окремого «pressed», а помилка є обовʼязковим станом форми. В останньому рядку навігації замість disabled показано Active (обраний розділ), бо пункти навігації не вимикаються. Для знімка стан «pressed» підсилено до 14 %, щоб він був помітний на статичному зображенні.</p>
+</body>
+</html>

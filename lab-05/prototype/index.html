@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Buddy — Hi-Fi прототип (Material Design 3)</title>
+<link rel="icon" type="image/svg+xml" href="assets/pc-buddy-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="md3.css">
+</head>
+<body>
+<div class="app">
+  <!-- MD3 Navigation drawer (standard) — 5 розділів з ПЗ3 -->
+  <nav class="drawer" aria-label="Розділи">
+    <a class="brand" href="#home"><img src="assets/pc-buddy-logo.svg" alt=""><span><span class="accent">PC</span> Buddy</span></a>
+    <a class="nav-item state" href="#home" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Головна</a>
+    <a class="nav-item state" href="#lesson" data-nav="lesson"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Навчання</a>
+    <a class="nav-item state" href="#catalog" data-nav="catalog"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Моя збірка<span class="count" id="buildCount">3/7</span></a>
+    <a class="nav-item state" href="#glossary" data-nav="glossary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/></svg>Словник</a>
+    <a class="nav-item state" href="#profile" data-nav="profile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Профіль</a>
+    <div class="foot"><b>PC Buddy</b> v1.1.0 · Hi-Fi прототип<br>© 2026 Нестерук Ірина</div>
+  </nav>
+
+  <div class="main">
+    <!-- ================= ГОЛОВНА ================= -->
+    <section class="screen col" id="home">
+      <header class="topbar"><h1 class="title headline-s">Головна</h1>
+        <div class="search-bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Пошук: деталі, терміни, уроки</div></header>
+      <div class="content">
+        <article class="card c12 row g24" style="padding:24px 32px">
+          <img src="assets/pc-buddy-logo.svg" alt="" width="88" height="88" style="border-radius:20px">
+          <div class="col g8 grow">
+            <span class="label-l accent">Привіт, Марко! Продовжимо?</span>
+            <h2 class="headline-m">Урок «Процесор» — крок 3 з 5</h2>
+            <div class="progress" style="width:420px"><i style="width:60%"></i></div>
+            <p class="body-m">Залишилось ~8 хвилин і міні-тест</p>
+          </div>
+          <a class="btn btn-filled btn-lg state" href="#lesson" id="btnContinue">Продовжити урок</a>
+        </article>
+
+        <div class="c12 row between"><h2 class="title-l">Рекомендовані теми</h2><a class="btn btn-text state" href="#lesson">Усі теми</a></div>
+        <a class="card c3 col g12 state" href="#lesson"><div class="ph" style="height:112px">CPU</div><h3 class="title-m">Процесор</h3><p class="body-m">5 уроків · 25 хв</p></a>
+        <a class="card c3 col g12 state" href="#lesson"><div class="ph" style="height:112px">GPU</div><h3 class="title-m">Відеокарта</h3><p class="body-m">6 уроків · 30 хв</p></a>
+        <a class="card c3 col g12 state" href="#lesson"><div class="ph" style="height:112px">RAM</div><h3 class="title-m">Памʼять (RAM)</h3><p class="body-m">4 уроки · 20 хв</p></a>
+        <a class="card c3 col g12 state" href="#lesson"><div class="ph" style="height:112px">MB</div><h3 class="title-m">Материнська плата</h3><p class="body-m">5 уроків · 25 хв</p></a>
+
+        <article class="card c8 col g16">
+          <div class="row between"><h2 class="title-l">Моя збірка</h2><span class="badge ok">3 з 7 слотів</span></div>
+          <div class="row g8 wrap"><span class="badge ok">✓ Плата B650 (AM5)</span><span class="badge ok">✓ RAM DDR5</span><span class="badge ok">✓ Корпус</span><span class="badge" style="background:var(--surface-container-high);color:var(--on-surface-variant)">Процесор — не обрано</span></div>
+          <div class="progress"><i style="width:43%"></i></div>
+          <div class="row between"><p class="body-m">Бюджет: 12 900 з 28 000 ₴ · далі: процесор під сокет AM5</p>
+            <div class="row g8"><button class="btn btn-outlined state" type="button" data-dialog="budget">Змінити бюджет</button><a class="btn btn-filled state" href="#catalog" id="btnPick">Обрати процесор</a></div></div>
+        </article>
+        <article class="card c4 col g12">
+          <h2 class="title-l">Тест дня</h2>
+          <p class="body-l">Що визначає, яка материнська плата підійде до процесора?</p>
+          <div class="row g8"><button class="chip state" type="button">Обʼєм памʼяті</button><button class="chip state" type="button" id="quizOk">Сокет</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= УРОК ================= -->
+    <section class="screen col" id="lesson">
+      <header class="topbar"><a class="icon-btn state" href="#home" aria-label="Назад"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <h1 class="title headline-s">Процесор · Урок 3 з 5</h1><span class="body-m">крок 3 / 5</span></header>
+      <div class="content" style="position:relative">
+        <div class="c12"><div class="progress"><i style="width:60%"></i></div></div>
+        <article class="card c7 col g16">
+          <span class="label-l accent">Крок 3. Як процесор «сідає» на плату</span>
+          <p class="lesson-text">Процесор вставляється в спеціальне гніздо на материнській платі — <button class="term" type="button" data-term="socket" id="termSocket">сокет</button>.
+            Кожен сокет має свою форму й кількість контактів, тому процесор AMD Ryzen 7000 з сокетом AM5 не встановиться на плату з сокетом LGA1700.
+            Які процесори підтримує плата, визначає ще й <button class="term" type="button" data-term="chipset">чипсет</button>.</p>
+          <div class="row g12" style="margin-top:8px"><a class="btn btn-outlined state" href="#home">Назад</a><a class="btn btn-filled state" href="#catalog">Далі: обрати процесор</a></div>
+        </article>
+        <div class="c5 ph" style="height:320px">схема: сокет AM5 на платі</div>
+        <div class="rich-tooltip" id="tooltip" role="tooltip"><p class="sub" id="ttTitle"></p><p id="ttText"></p><a class="btn btn-text state" href="#glossary" style="padding:0">Детальніше у словнику</a></div>
+      </div>
+    </section>
+
+    <!-- ================= КАТАЛОГ ================= -->
+    <section class="screen col" id="catalog">
+      <header class="topbar"><a class="icon-btn state" href="#home" aria-label="Назад"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <h1 class="title headline-s">Моя збірка · Процесор</h1><span class="body-m" id="resultCount"></span></header>
+      <div class="content">
+        <div class="c12 row g8 wrap">
+          <button class="chip selected state" type="button" id="chipCompat">Лише сумісні з платою (AM5)</button>
+          <button class="chip state" type="button">AMD</button><button class="chip state" type="button">Intel</button><button class="chip state" type="button">До 12 000 ₴</button>
+        </div>
+        <div class="c12 col g8" id="list"></div>
+      </div>
+    </section>
+
+    <!-- ================= КАРТКА ДЕТАЛІ ================= -->
+    <section class="screen col" id="detail">
+      <header class="topbar"><a class="icon-btn state" href="#catalog" aria-label="Назад"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <h1 class="title headline-s" id="dTitle">AMD Ryzen 5 7600</h1></header>
+      <div class="content">
+        <div class="c5 ph" style="height:360px">фото процесора</div>
+        <article class="c7 col g16">
+          <span class="badge ok" id="dBadge" style="align-self:flex-start">✓ Сумісний з платою B650 (AM5)</span>
+          <h2 class="display-s" id="dName">Ryzen 5 7600</h2>
+          <p class="body-l" style="color:var(--on-surface-variant)">Шестиядерний процесор для ігор і навчання</p>
+          <div class="row g16"><span class="headline-m" id="dPrice">7 600 ₴</span><button class="btn btn-filled btn-lg state" type="button" id="dAdd">Додати у збірку</button></div>
+          <div class="card col g8"><span class="label-l accent">Простими словами від Buddy</span><p class="body-l">Потягне сучасні ігри разом із відеокартою середнього рівня й не потребує дорогого кулера.</p></div>
+          <div class="col" id="dSpecs"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= СЛОВНИК ================= -->
+    <section class="screen col" id="glossary">
+      <header class="topbar"><h1 class="title headline-s">Словник</h1></header>
+      <div class="content">
+        <div class="c5 col g16">
+          <div class="field has-lead"><input id="q" type="text" placeholder="Наприклад, сокет" autocomplete="off"><label for="q">Пошук терміна</label>
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <span class="support">Введіть слово або абревіатуру</span></div>
+          <div class="col g8" id="terms"></div>
+        </div>
+        <article class="card c7 col g12" id="termCard"><span class="label-m" style="color:var(--on-surface-variant)">ТЕРМІН</span><h2 class="headline-m" id="tcTitle">Сокет</h2><p class="body-l" id="tcText"></p></article>
+      </div>
+    </section>
+
+    <!-- ================= ПРОФІЛЬ ================= -->
+    <section class="screen col" id="profile">
+      <header class="topbar"><h1 class="title headline-s">Профіль</h1></header>
+      <div class="content">
+        <article class="card c6 col g16">
+          <h2 class="title-l">Налаштування</h2>
+          <div class="row between"><span class="body-l">Темна тема</span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></div>
+          <div class="divider"></div>
+          <div class="row between"><span class="body-l">Великий шрифт для проєктора</span><span class="switch" role="switch" aria-checked="false" tabindex="0"></span></div>
+          <div class="divider"></div>
+          <div class="row between"><span class="body-l">Режим вчителя</span><button class="btn btn-tonal state" type="button" disabled>Доступно з v1.2</button></div>
+        </article>
+        <article class="card c6 col g12">
+          <h2 class="title-l">Про застосунок</h2>
+          <p class="body-m">PC Buddy v1.1.0 · Hi-Fi прототип · © 2026 Нестерук Ірина</p>
+          <button class="btn btn-outlined state" type="button" data-dialog="about" style="align-self:flex-start">Детальніше</button>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- MD3 Snackbar -->
+<div class="snackbar" id="snack" role="status"><span id="snackText"></span><button class="btn btn-text state" type="button" id="snackUndo">Скасувати</button></div>
+
+<!-- MD3 Dialog -->
+<div class="scrim" id="scrim">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h2 class="headline-s" id="dlgTitle">Бюджет збірки</h2>
+    <div id="dlgBody" style="margin-top:16px"></div>
+    <div class="actions"><button class="btn btn-text state" type="button" data-close>Скасувати</button><button class="btn btn-filled state" type="button" data-close id="dlgOk">Зберегти</button></div>
+  </div>
+</div>
+
+<div class="proto-bar"><a href="states.html">Матриця станів</a><a href="../index.html">Про ПЗ5</a></div>
+<script src="app.js"></script>
+</body>
+</html>
