@@ -50,7 +50,7 @@
           <div class="row between"><h2 class="title-l">Моя збірка</h2><span class="badge ok">3 з 7 слотів</span></div>
           <div class="row g8 wrap"><span class="badge ok">✓ Плата B650 (AM5)</span><span class="badge ok">✓ RAM DDR5</span><span class="badge ok">✓ Корпус</span><span class="badge" style="background:var(--surface-container-high);color:var(--on-surface-variant)">Процесор — не обрано</span></div>
           <div class="progress"><i style="width:43%"></i></div>
-          <div class="row between"><p class="body-m">Бюджет: 12 900 з 28 000 ₴ · далі: процесор під сокет AM5</p>
+          <div class="row between"><p class="body-m">Бюджет: 12 900 з <span id="budgetVal">28 000</span> ₴ · далі: процесор під сокет AM5</p>
             <div class="row g8"><button class="btn btn-outlined state" type="button" data-dialog="budget">Змінити бюджет</button><a class="btn btn-filled state" href="#catalog" id="btnPick">Обрати процесор</a></div></div>
         </article>
         <article class="card c4 col g12">
@@ -153,7 +153,7 @@
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <h2 class="headline-s" id="dlgTitle">Бюджет збірки</h2>
     <div id="dlgBody" style="margin-top:16px"></div>
-    <div class="actions"><button class="btn btn-text state" type="button" data-close>Скасувати</button><button class="btn btn-filled state" type="button" data-close id="dlgOk">Зберегти</button></div>
+    <div class="actions"><button class="btn btn-text state" type="button" data-close>Скасувати</button><button class="btn btn-filled state" type="button" id="dlgOk">Зберегти</button></div>
   </div>
 </div>
 

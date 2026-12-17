@@ -146,12 +146,26 @@ function openDialog(kind) {
     $('#dlgOk').textContent = 'Зрозуміло';
   } else {
     $('#dlgTitle').textContent = 'Бюджет збірки';
-    $('#dlgBody').innerHTML = '<div class="field on-container"><input type="text" value="28 000" id="budget"><label for="budget" style="background:var(--surface-container-high)">Бюджет, ₴</label><span class="support">Ми підберемо деталі в межах цієї суми</span></div>';
+    $('#dlgBody').innerHTML = '<div class="field on-container"><input type="text" value="' + $('#budgetVal').textContent + '" id="budget" inputmode="numeric"><label for="budget" style="background:var(--surface-container-high)">Бюджет, ₴</label><span class="support" id="budgetHelp">Ми підберемо деталі в межах цієї суми</span></div>';
     $('#dlgOk').textContent = 'Зберегти';
   }
   $('#scrim').classList.add('on');
 }
 function closeDialog() { $('#scrim').classList.remove('on'); }
+$('#dlgOk').addEventListener('click', () => {
+  const inp = $('#budget');
+  if (!inp) { closeDialog(); return; }
+  const n = parseInt(inp.value.replace(/\D/g, ''), 10);
+  const field = inp.closest('.field');
+  if (!n || n < 12900) {   // бюджет не може бути меншим за вже обрані деталі
+    field.classList.add('is-error');
+    $('#budgetHelp').textContent = 'Введіть суму від 12 900 ₴ — стільки вже коштують обрані деталі';
+    $('#budgetHelp').classList.add('err');
+    inp.focus(); return;
+  }
+  $('#budgetVal').textContent = n.toLocaleString('uk-UA').replace(/\u00a0/g, ' ');
+  closeDialog(); snack('Бюджет збережено: ' + $('#budgetVal').textContent + ' ₴');
+});
 document.addEventListener('click', (e) => {
   const o = e.target.closest('[data-dialog]');
   if (o) openDialog(o.dataset.dialog);
