@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Buddy — ПЗ5: Hi-Fi прототип і GOMS/KLM</title>
+<link rel="icon" href="prototype/assets/pc-buddy-logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; color: #CAD5B7; background: #14161C; line-height: 24px; }
+  main { max-width: 880px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+  header img { width: 56px; height: 56px; }
+  h1 { margin: 0; color: #EEF2E6; font-size: 28px; line-height: 36px; }
+  h2 { color: #EEF2E6; font-size: 20px; margin: 32px 0 12px; }
+  a { color: #C4DC9A; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: #1E2129; border-radius: 12px; padding: 20px 24px; }
+  .card p { margin: 4px 0 0; font-size: 14px; color: #B4BEA9; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { padding: 8px 12px; border-bottom: 1px solid #2F343D; text-align: left; }
+  th { color: #EEF2E6; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="prototype/assets/pc-buddy-logo.svg" alt="Логотип PC Buddy"><div><h1>ПЗ5 · Hi-Fi прототип і оцінка GOMS/KLM</h1>PC Buddy · Нестерук Ірина, 621п</div></header>
+  <div class="grid">
+    <div class="card"><a href="prototype/index.html">Hi-Fi прототип →</a><p>Material Design 3, темна схема від Buddy Lime. Екрани: Головна, Урок, Каталог, Картка, Словник, Профіль.</p></div>
+    <div class="card"><a href="prototype/states.html">Матриця станів →</a><p>Default / Hover / Pressed / Focused / Disabled для 7 компонентів MD3.</p></div>
+    <div class="card"><a href="calculations/PZ5_KLM_Fitts_WCAG.xlsx">Розрахунки (.xlsx) →</a><p>KLM для 2 задач «до / після», закон Фіттса, контраст WCAG 2.1 AA — живі формули.</p></div>
+    <div class="card"><a href="screens/">Знімки екранів →</a><p>Усі екрани прототипу, стани, схеми Фіттса.</p></div>
+  </div>
+  <h2>Підсумок KLM</h2>
+  <table>
+    <tr><th>Задача</th><th>До, с</th><th>Після, с</th><th>Скорочення</th></tr>
+    <tr><td>1. Додати сумісний процесор у збірку</td><td>13.55</td><td>7.45</td><td>−45.0 %</td></tr>
+    <tr><td>2. Дізнатися значення терміна «сокет» під час уроку</td><td>13.05</td><td>4.50</td><td>−65.5 %</td></tr>
+  </table>
+  <h2>Як пройти задачі в прототипі</h2>
+  <p>Задача 1: Головна → «Обрати процесор» у картці «Моя збірка» → «Додати» навпроти Ryzen 5 7600 → snackbar «Додано».<br>
+     Задача 2: Головна → «Продовжити урок» → клік на підкреслене слово «сокет» → підказка з визначенням.</p>
+</main>
+</body>
+</html>
