@@ -11,8 +11,8 @@ function createPcBuddyForm() {
   tasks.forEach(function (t) {
     f.addPageBreakItem().setTitle('Завдання ' + t[0]).setHelpText(t[1] + '\n\nВідкрийте: ' + t[2] + '\n\n' + t[3] + ' Ліміт — 2 хвилини.');
     f.addMultipleChoiceItem().setTitle(t[0] + ': чи вдалося виконати самостійно?').setChoiceValues(['Так', 'Ні / здався(лася) / минуло 2 хвилини']).setRequired(true);
-    f.addTextItem().setTitle(t[0] + ': скільки секунд це зайняло?').setHelpText('Лише ціле число секунд, наприклад 15 або 65. Якщо секундомір показав 0:15 — напишіть 15, якщо 1:05 — напишіть 65.').setRequired(true)
-      .setValidation(FormApp.createTextValidation().requireNumberBetween(1, 600).build());
+    f.addTextItem().setTitle(t[0] + ': скільки часу це зайняло?').setHelpText('Як на секундомірі — хвилини.секунди: 0.15 = 15 с, 1.05 = 1 хв 5 с, 1.5 = 1 хв 50 с. Можна і просто секунди: 15.').setRequired(true)
+      .setValidation(FormApp.createTextValidation().setHelpText('Напишіть, наприклад, 0.15, 1.5 або 45').requireTextMatchesPattern('^\\s*\\d{1,3}([.,:]\\d{1,2})?\\s*$').build());
     f.addParagraphTextItem().setTitle(t[0] + ': що думали під час виконання? Де вагались, що було незрозуміло?');
   });
   f.addPageBreakItem().setTitle('Ваші враження (SUS)').setHelpText('Оцініть кожне твердження: 1 — зовсім не згоден(на), 5 — повністю згоден(на).');
