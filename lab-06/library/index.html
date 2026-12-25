@@ -56,7 +56,7 @@
 </head>
 <body class="shot">
 <main>
-  <header><img src="pc-buddy-logo.svg" alt="Логотип PC Buddy"><div><h1 class="headline-s">PC Buddy · бібліотека компонентів</h1><p class="body-m">ПЗ6 · Material Design 3 · Master Components, Variants, Properties, Auto Layout · Нестерук Ірина, 621п</p></div></header>
+  <header><img src="pc-buddy-logo.svg" alt="Логотип PC Buddy"><div><h1 class="headline-s">PC Buddy · бібліотека компонентів</h1><p class="body-m">Дзеркало в коді бібліотеки з Figma (файл CompComponentsLogo, сторінка «PZ6 · Library») · ПЗ6 · Material Design 3 · Master Components, Variants, Properties, Auto Layout · Нестерук Ірина, 621п</p></div></header>
 
   <!-- 1. Tokens -->
   <section id="tokens">
@@ -74,8 +74,8 @@
 
   <!-- 2. Button -->
   <section id="button">
-    <h2>2. Master Component «Button» — 60 варіантів</h2>
-    <p class="lead">Один компонент-набір (Component Set) з трьома осями варіантів: <code>Type</code> × <code>State</code> × <code>Size</code> = 4 × 5 × 2 (на зображенні — Size=M). Кнопка зібрана в Auto Layout: горизонтальний напрям, відступи 24 / 0, проміжок 8, ширина <b>Hug</b>, висота <b>Fixed</b> 40 (M) або 48 (L).</p>
+    <h2>2. Master Component «Button» — 25 варіантів</h2>
+    <p class="lead">Один компонент-набір (Component Set) з трьома осями варіантів: <code>Type</code> × <code>State</code> = 4 × 5 = 20 варіантів розміру M і ще 5 варіантів <code>Size=L</code> для Tonal (на зображенні — Size=M). Повну матрицю 4 × 5 × 2 = 40 не будували: розмір L потрібен лише для кнопки «Додати» в каталозі, а матриця понад 30 варіантів важко підтримується. Кнопка зібрана в Auto Layout: горизонтальний напрям, відступи 24 / 0, проміжок 8, ширина <b>Hug</b>, висота <b>Fixed</b> 40 (M) або 48 (L).</p>
     <div class="set" data-name="❖ Button">
       <div class="vgrid" style="grid-template-columns: 120px repeat(5, 1fr);">
         <span></span><span class="vlab">State=Default</span><span class="vlab">State=Hover</span><span class="vlab">State=Pressed</span><span class="vlab">State=Focused</span><span class="vlab">State=Disabled</span>
@@ -180,7 +180,7 @@
       <tr><td>Кнопка з довгою міткою (de)</td><td>росте до 260 px, не обрізається</td><td>ширина Hug; у рядку каталогу — мітку «Додати» скорочено до одного слова, max width 160</td></tr>
       <tr><td>Пункт навігації (de)</td><td>текст обрізається «…», лічильник лишається видимим</td><td>текст — Fill + Truncate text, лічильник — Hug</td></tr>
       <tr><td>Чип фіксованої ширини (de)</td><td>мітка обрізається — <b>проблема</b></td><td>чипи переведено на Hug; Fixed залишено лише для демонстрації</td></tr>
-      <tr><td>RTL (ar)</td><td>порядок елементів дзеркальний, вирівнювання по правому краю</td><td>Auto Layout у Figma дзеркалиться автоматично; у коді — <code>dir="rtl"</code> і логічні властивості <code>margin-inline-start</code></td></tr>
+      <tr><td>RTL (ar)</td><td>порядок елементів дзеркальний, вирівнювання по правому краю</td><td>у Figma Auto Layout порядок сам не дзеркалить, тому в Nav item є окремий варіант <code>Direction=RTL</code>; у коді — <code>dir="rtl"</code> і логічні властивості <code>margin-inline-start</code></td></tr>
     </table>
   </section>
 </main>
